@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Automatic Data Quality Report — CNPC_cleaned.csv</title>
+<style>
+  body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; background: #F7FAFC; color: #1A202C; margin: 0; padding: 28px; }
+  .container { max-width: 1180px; margin: 0 auto; background: #fff; border-radius: 12px; box-shadow: 0 6px 24px rgba(0,0,0,.07); padding: 32px; }
+  h1 { margin: 0 0 6px; font-size: 26px; color: #1A365D; }
+  .sub { color: #4A5568; font-size: 13.5px; margin-bottom: 24px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 14px; margin-bottom: 28px; }
+  .kpi { background: #EDF2F7; border-radius: 10px; padding: 14px 16px; border-left: 4px solid #3182CE; }
+  .kpi.score { border-left-color: #D69E2E; background: #F0FFF4; }
+  .kpi .lbl { font-size: 12px; color: #4A5568; text-transform: uppercase; letter-spacing: .04em; }
+  .kpi .val { font-size: 22px; font-weight: 700; margin-top: 4px; color: #1A202C; }
+  h2 { font-size: 18px; color: #2B6CB0; border-bottom: 2px solid #E2E8F0; padding-bottom: 6px; margin-top: 28px; }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 12.8px; margin-top: 10px; }
+  .tbl th { background: #2B6CB0; color: #fff; padding: 9px 10px; text-align: left; }
+  .tbl td { border-bottom: 1px solid #E2E8F0; padding: 7px 10px; }
+  .tbl tr:nth-child(even) td { background: #F7FAFC; }
+  ul.recs li { margin-bottom: 7px; line-height: 1.5; }
+  .badges span { display: inline-block; background: #EBF8FF; color: #2B6CB0; padding: 4px 10px; border-radius: 999px; font-size: 12px; margin: 3px 4px 3px 0; }
+  .empty { color: #2F855A; font-weight: 600; }
+  footer { margin-top: 28px; font-size: 12px; color: #718096; text-align: right; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Automatic Data Quality Report</h1>
+  <div class="sub">Dataset: <strong>CNPC_cleaned.csv</strong> &nbsp;|&nbsp; Generated: 2026-12-19 22:50</div>
+
+  <div class="kpi-grid">
+    <div class="kpi score"><div class="lbl">Quality Score</div><div class="val" style="color:#D69E2E">74.4 / 100 (Good)</div></div>
+    <div class="kpi"><div class="lbl">Rows</div><div class="val">325,052</div></div>
+    <div class="kpi"><div class="lbl">Columns</div><div class="val">26</div></div>
+    <div class="kpi"><div class="lbl">Missing Cells (NaN)</div><div class="val">46.61%</div></div>
+    <div class="kpi"><div class="lbl">Hidden Missing</div><div class="val">0</div></div>
+    <div class="kpi"><div class="lbl">Exact Duplicates</div><div class="val">0</div></div>
+    <div class="kpi"><div class="lbl">RAM Usage</div><div class="val">34.13 MB</div></div>
+  </div>
+
+  <div class="badges">
+    <span>Completeness: 53.4/100</span>
+    <span>Uniqueness: 100.0/100</span>
+    <span>Consistency: 100.0/100</span>
+    <span>Numeric cols: 16</span>
+    <span>Categorical cols: 10</span>
+    <span>Constant/Empty cols: 0</span>
+  </div>
+
+  <h2>1. Actionable Recommendations</h2>
+  <ul class="recs"><li>15 column(s) have &gt;=50% missing values — verify MNAR/MAR mechanism before imputing (avoid blind Mode/Mean fill!).</li><li>Highly skewed column(s) detected (course_length, nevents, ndays_act, nforum_posts, userid_DI): prefer Median over Mean and Spearman over Pearson correlation.</li></ul>
+
+  <h2>2. Hidden / Disguised Missing Values</h2>
+  <p class='empty'>None detected.</p>
+
+  <h2>3. Per-Column Quality Profile</h2>
+  <table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th>column</th>
+      <th>dtype</th>
+      <th>non_null</th>
+      <th>missing_count</th>
+      <th>missing_pct</th>
+      <th>hidden_missing</th>
+      <th>unique_values</th>
+      <th>flags</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>completed_%</td>
+      <td>float64</td>
+      <td>26661</td>
+      <td>298391</td>
+      <td>91.80</td>
+      <td>0</td>
+      <td>667</td>
+      <td>High Missing (&gt;=50%)</td>
+    </tr>
+    <tr>
+      <td>learner_type</td>
+      <td>category</td>
+      <td>35108</td>
+      <td>289944</td>
+      <td>89.20</td>
+      <td>0</td>
+      <td>4</td>
+      <td>High Missing (&gt;=50%)</td>
+    </tr>
+    <tr>
+      <td>primary_reason</td>
+      <td>category</td>
+      <td>36400</td>
+      <td>288652</td>
+      <td>88.80</td>
+      <td>0</td>
+      <td>10</td>
+      <td>High Missing (&gt;=50%)</td>
+    </tr>
+    <tr>
+      <td>expected_hours_week</td>
+      <td>category</td>
+      <td>36708</td>
+      <td>288344</td>
+      <td>88.71</td>
+      <td>0</td>
+      <td>6</td>
+      <td>High Missing (&gt;=50%)</td>
+    </tr>
+    <tr>
+      <td>age_DI</td>
+      <td>category</td>
+      <td>36985</td>
+      <td>288067</td>
+      <td>88.62</td>
+      <td>0</td>
+      <td>3</td>
+      <td>High Missing (&gt;=50%)</td>
+    </tr>
+    <tr>
+      <td>nforum_posts</td>
+      <td>float64</td>
+      <td>37037</td>
+      <td>288015</td>
+      <td>88.61</td>
+      <td>0</td>
+      <td>97</td>
+      <td>High Missing (&gt;=50%)</td>
+    </tr>
+    <tr>
+      <td>LoE_DI</td>
+      <td>category</td>
+      <td>37651</td>
+      <td>287401</td>
+      <td>88.42</td>
+      <td>0</td>
+      <td>8</td>
+      <td>High Missing (&gt;=50%)</td>
+    </tr>
+    <tr>
+      <td>ncontent</td>
+      <td>float64</td>
+      <td>41312</td>
+      <td>283740</td>
+      <td>87.29</td>
+      <td>0</td>
+      <td>81</td>
+      <td>High Missing (&gt;=50%)</td>
+    </tr>
+    <tr>
+      <td>grade</td>
+      <td>float64</td>
+      <td>81879</td>
+      <td>243173</td>
+      <td>74.81</td>
+      <td>0</td>
+      <td>998</td>
+      <td>High Missing (&gt;=50%)</td>
+    </tr>
+    <tr>
+      <td>nevents</td>
+      <td>float64</td>
+      <td>86286</td>
+      <td>238766</td>
+      <td>73.45</td>
+      <td>0</td>
+      <td>5201</td>
+      <td>High Missing (&gt;=50%)</td>
+    </tr>
+    <tr>
+      <td>log1p_nevents</td>
+      <td>float64</td>
+      <td>86286</td>
+      <td>238766</td>
+      <td>73.45</td>
+      <td>0</td>
+      <td>5201</td>
+      <td>High Missing (&gt;=50%)</td>
+    </tr>
+    <tr>
+      <td>last_event_DI</td>
+      <td>category</td>
+      <td>92172</td>
+      <td>232880</td>
+      <td>71.64</td>
+      <td>0</td>
+      <td>3</td>
+      <td>High Missing (&gt;=50%)</td>
+    </tr>
+    <tr>
+      <td>start_time_DI</td>
+      <td>category</td>
+      <td>99842</td>
+      <td>225210</td>
+      <td>69.28</td>
+      <td>0</td>
+      <td>3</td>
+      <td>High Missing (&gt;=50%)</td>
+    </tr>
+    <tr>
+      <td>ndays_act</td>
+      <td>float64</td>
+      <td>101231</td>
+      <td>223821</td>
+      <td>68.86</td>
+      <td>0</td>
+      <td>91</td>
+      <td>High Missing (&gt;=50%)</td>
+    </tr>
+    <tr>
+      <td>log1p_ndays_act</td>
+      <td>float64</td>
+      <td>101231</td>
+      <td>223821</td>
+      <td>68.86</td>
+      <td>0</td>
+      <td>91</td>
+      <td>High Missing (&gt;=50%)</td>
+    </tr>
+    <tr>
+      <td>course_id_DI</td>
+      <td>int64</td>
+      <td>325052</td>
+      <td>0</td>
+      <td>0.00</td>
+      <td>0</td>
+      <td>238</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <td>discipline</td>
+      <td>category</td>
+      <td>325052</td>
+      <td>0</td>
+      <td>0.00</td>
+      <td>0</td>
+      <td>10</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <td>userid_DI</td>
+      <td>int64</td>
+      <td>325052</td>
+      <td>0</td>
+      <td>0.00</td>
+      <td>0</td>
+      <td>224914</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <td>viewed</td>
+      <td>int8</td>
+      <td>325052</td>
+      <td>0</td>
+      <td>0.00</td>
+      <td>0</td>
+      <td>2</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <td>explored</td>
+      <td>int8</td>
+      <td>325052</td>
+      <td>0</td>
+      <td>0.00</td>
+      <td>0</td>
+      <td>2</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <td>grade_reqs</td>
+      <td>int8</td>
+      <td>325052</td>
+      <td>0</td>
+      <td>0.00</td>
+      <td>0</td>
+      <td>2</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <td>course_reqs</td>
+      <td>int8</td>
+      <td>325052</td>
+      <td>0</td>
+      <td>0.00</td>
+      <td>0</td>
+      <td>2</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <td>course_start</td>
+      <td>category</td>
+      <td>325052</td>
+      <td>0</td>
+      <td>0.00</td>
+      <td>0</td>
+      <td>7</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <td>course_end</td>
+      <td>category</td>
+      <td>325052</td>
+      <td>0</td>
+      <td>0.00</td>
+      <td>0</td>
+      <td>11</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <td>course_length</td>
+      <td>int16</td>
+      <td>325052</td>
+      <td>0</td>
+      <td>0.00</td>
+      <td>0</td>
+      <td>79</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <td>has_survey</td>
+      <td>int8</td>
+      <td>325052</td>
+      <td>0</td>
+      <td>0.00</td>
+      <td>0</td>
+      <td>2</td>
+      <td>OK</td>
+    </tr>
+  </tbody>
+</table>
+
+  <h2>4. Outliers &amp; Skewness (IQR 1.5x vs. Z-Score |z|&gt;3)</h2>
+  <table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th>column</th>
+      <th>non_null</th>
+      <th>iqr_lower</th>
+      <th>iqr_upper</th>
+      <th>iqr_outliers</th>
+      <th>iqr_pct</th>
+      <th>zscore_outliers</th>
+      <th>zscore_pct</th>
+      <th>skewness</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>course_length</td>
+      <td>325052</td>
+      <td>0.000000e+00</td>
+      <td>1.120000e+02</td>
+      <td>40307</td>
+      <td>12.40</td>
+      <td>12964</td>
+      <td>3.99</td>
+      <td>3.14</td>
+    </tr>
+    <tr>
+      <td>nevents</td>
+      <td>86286</td>
+      <td>-2.805000e+02</td>
+      <td>4.835000e+02</td>
+      <td>13146</td>
+      <td>15.24</td>
+      <td>524</td>
+      <td>0.61</td>
+      <td>56.72</td>
+    </tr>
+    <tr>
+      <td>ndays_act</td>
+      <td>101231</td>
+      <td>-3.500000e+00</td>
+      <td>8.500000e+00</td>
+      <td>12938</td>
+      <td>12.78</td>
+      <td>2550</td>
+      <td>2.52</td>
+      <td>4.06</td>
+    </tr>
+    <tr>
+      <td>log1p_ndays_act</td>
+      <td>101231</td>
+      <td>-6.810000e-01</td>
+      <td>2.984000e+00</td>
+      <td>4366</td>
+      <td>4.31</td>
+      <td>1091</td>
+      <td>1.08</td>
+      <td>1.28</td>
+    </tr>
+    <tr>
+      <td>nforum_posts</td>
+      <td>37037</td>
+      <td>-5.000000e+00</td>
+      <td>1.100000e+01</td>
+      <td>3160</td>
+      <td>8.53</td>
+      <td>571</td>
+      <td>1.54</td>
+      <td>12.54</td>
+    </tr>
+    <tr>
+      <td>completed_%</td>
+      <td>26661</td>
+      <td>-3.460000e-01</td>
+      <td>7.820000e-01</td>
+      <td>2544</td>
+      <td>9.54</td>
+      <td>0</td>
+      <td>0.00</td>
+      <td>1.41</td>
+    </tr>
+    <tr>
+      <td>log1p_nevents</td>
+      <td>86286</td>
+      <td>-3.068000e+00</td>
+      <td>1.030200e+01</td>
+      <td>127</td>
+      <td>0.15</td>
+      <td>134</td>
+      <td>0.16</td>
+      <td>0.46</td>
+    </tr>
+    <tr>
+      <td>userid_DI</td>
+      <td>325052</td>
+      <td>8.319835e+08</td>
+      <td>8.330722e+08</td>
+      <td>15</td>
+      <td>0.00</td>
+      <td>15</td>
+      <td>0.00</td>
+      <td>108.66</td>
+    </tr>
+    <tr>
+      <td>course_id_DI</td>
+      <td>325052</td>
+      <td>8.329221e+08</td>
+      <td>8.329839e+08</td>
+      <td>0</td>
+      <td>0.00</td>
+      <td>0</td>
+      <td>0.00</td>
+      <td>0.37</td>
+    </tr>
+    <tr>
+      <td>grade</td>
+      <td>81879</td>
+      <td>-8.560000e-01</td>
+      <td>1.427000e+00</td>
+      <td>0</td>
+      <td>0.00</td>
+      <td>0</td>
+      <td>0.00</td>
+      <td>0.91</td>
+    </tr>
+    <tr>
+      <td>ncontent</td>
+      <td>41312</td>
+      <td>-9.500000e+01</td>
+      <td>2.170000e+02</td>
+      <td>0</td>
+      <td>0.00</td>
+      <td>0</td>
+      <td>0.00</td>
+      <td>-0.11</td>
+    </tr>
+  </tbody>
+</table>
+
+  <footer>Generated dynamically by data_quality_engine.py (dataset-independent module).</footer>
+</div>
+</body>
+</html>
